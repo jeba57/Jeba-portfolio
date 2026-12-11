@@ -61,14 +61,9 @@ class SoundEngine {
     const master = ctx.createGain();
     master.gain.value = 0.8; // Increased master output for more noticeable UI sounds; original recipes remain unchanged.
     const comp = ctx.createDynamicsCompressor();
-    if (COMPRESSOR) {
-      const c = COMPRESSOR;
-      if (c.threshold !== undefined) comp.threshold.value = c.threshold;
-      if (c.knee !== undefined) comp.knee.value = c.knee;
-      if (c.ratio !== undefined) comp.ratio.value = c.ratio;
-      if (c.attack !== undefined) comp.attack.value = c.attack;
-      if (c.release !== undefined) comp.release.value = c.release;
-    }
+   const c = COMPRESSOR;
+comp.threshold.value = c.threshold;
+comp.ratio.value = c.ratio;
     master.connect(comp);
     comp.connect(ctx.destination);
     this.ctx = ctx;
