@@ -5,7 +5,7 @@ import { THEME_INIT_SCRIPT } from "@/lib/theme/transition";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || undefined;
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://jebakhatun.vercel.app";
 const DESCRIPTION = SITE.intro;
 
 export const metadata: Metadata = {
