@@ -23,19 +23,6 @@ Credentials are read from environment variables only. They are never sent to the
    Google shows a 16-character password.
 3. Set these variables (`.env.local` locally, **Project Settings -> Environment Variables** on Vercel, then redeploy):
 
-| Variable | Value |
-| --- | --- |
-| `GMAIL_USER` | the Gmail address that sends (e.g. `jebakhatun57@gmail.com`) |
-| `GMAIL_APP_PASSWORD` | the 16-character app password (NOT your normal password) |
-| `CONTACT_TO` | optional, where mail arrives. Defaults to `jebakhatun57@gmail.com` |
-
-Until these are set the form says plainly that sending is not switched on and nothing was sent, and the
-visitor can use **Open email draft** (a working `mailto:` link). Success is shown only after Gmail accepted the message.
-Spam protection: server-side validation, header-injection stripping, a hidden honeypot field, same-origin check and a
-best-effort rate limit (5 messages / 15 min per visitor, per server instance).
-
-The email address, subject and body templates for the `mailto:` links are in `lib/contact/mailto.ts`.
-
 ## 2. Theme animation (`lib/theme/transition.ts`)
 `document.startViewTransition()` plus a circular `clip-path` reveal that starts at the centre of the clicked navbar icon
 (`getBoundingClientRect()`, pointer position as fallback), 650 ms, `cubic-bezier(.16,1,.3,1)`, in both directions.
@@ -49,9 +36,6 @@ The Skills visual renders five concentric technology orbits. Each orbit and its 
 (master gain `0.8`, recipe `VOL = 1`), a `DynamicsCompressor`, 70 ms hover throttle, mute saved in `localStorage` key `hookpost-sound`
 (`"on"` / `"off"`), resume on interaction, suspend/resume when the tab is hidden/visible, and ref-counted listeners
 that are removed on unmount (no duplicate contexts or listeners).
-
-### HookPost sound values
-The original sound cues from `hookpost/design/landing.html` are integrated in `lib/sound/recipes.ts`: `tick`, `tap`, `toggle`, `open`, and `close`, including the original oscillator/noise values and compressor settings. The 70 ms hover throttle, `VOL = 1`, and master gain `0.8` is configured for more audible UI feedback.
 
 ## 4. Deploy
 Push to GitHub and import the repo in Vercel (framework: Next.js, no settings needed). Add the environment variables above.
