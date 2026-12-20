@@ -49,4 +49,3 @@ lib/            data (all content), sound, theme, contact (validate, mailto, mai
 public/assets/  avatar poses, project screenshots, group photo, resume PDF
 tests/          unit tests
 ```
-Edit your content in `lib/data/site.ts`.
